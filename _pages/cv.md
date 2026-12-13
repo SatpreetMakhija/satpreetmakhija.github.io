@@ -12,12 +12,12 @@ nav_order: 3
 
 ## Experience
 
-### AI Researcher <span class="cv-date">Nov 2026 – Present</span>
+### AI Research Engineer <span class="cv-date">Oct 2026 – Present</span>
 
-[Truth Audit Labs](https://truthauditlabs.ai/)
+[Truth Audit Labs](https://truthauditlabs.ai/) · AI Evaluation & Red Teaming
 {: .cv-organization }
 
-Building compressed benchmarking for AI agents across text and voice modalities.
+Built phone-call benchmarking for voice agents. Developed adversarial red teaming that runs live attacks and records audio evidence for every finding.
 
 ### Research Associate <span class="cv-date">Jun 2026 – Oct 2026</span>
 
