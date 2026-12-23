@@ -44,6 +44,33 @@
   li {
     margin-bottom: 0.15rem;
   }
+
+  // Highlighter swipe, matching the brush marks in the PDF.
+  mark {
+    background: #ffe78f;
+    border-radius: 0.2em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    color: inherit;
+    margin: 0 -0.15em;
+    padding: 0.05em 0.15em;
+  }
+
+  .cv-download {
+    font-size: 0.95rem;
+    margin-bottom: 1.25rem;
+    text-align: right;
+  }
+
+  .cv-note {
+    color: var(--global-text-color-light);
+    font-size: 0.9em;
+    white-space: nowrap;
+  }
+
+  .cv-skill {
+    margin-bottom: 0.35rem;
+  }
 }
 
 div.container-link-button {
