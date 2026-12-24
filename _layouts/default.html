@@ -10,7 +10,16 @@
   </head>
 
   <!-- Body -->
-  <body class="personal-site {% if site.navbar_fixed %}fixed-top-nav{% endif %} {% unless site.footer_fixed %}sticky-bottom-footer{% endunless %}">
+  {% comment %} The masthead lines: a page's own `masthead` list, else "writings" for posts, else the page title.
+  The line count sets the height of the orange band. {% endcomment %}
+  {%- if page.masthead -%}
+    {%- assign mast_lines = page.masthead -%}
+  {%- elsif page.layout == 'post' or page.layout == 'poem' -%}
+    {%- assign mast_lines = "writings" | split: "|" -%}
+  {%- else -%}
+    {%- assign mast_lines = page.title | split: "|" -%}
+  {%- endif %}
+  <body style="--mast-lines: {{ mast_lines | size }}" class="personal-site{% if page.permalink == '/' %} is-home{% endif %} {% if site.navbar_fixed %}fixed-top-nav{% endif %} {% unless site.footer_fixed %}sticky-bottom-footer{% endunless %}">
 
     <!-- Header -->
     {%- include header.html %}
@@ -46,7 +55,6 @@
       {% endif %}
     </main>
 
-    {% include site-orbits.html %}
 
     <!-- Footer -->
     {% unless page.permalink == "/" %}{% include footer.html %}{% endunless %}

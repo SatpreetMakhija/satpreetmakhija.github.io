@@ -2,6 +2,7 @@
 layout: page
 hide_title: true
 title: about
+masthead: ["I build", "infra-", "structure"]
 permalink: /
 # subtitle: <a href="https://cloud.google.com/">Google</a>
 

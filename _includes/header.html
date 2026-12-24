@@ -8,4 +8,38 @@
       {% endif %}
     {% endfor %}
   </nav>
+  {% comment %} The oversized masthead: lines are set in the layout. It is sized to fit the screen, never cropped. {% endcomment %}
+  <div class="masthead-title"{% unless page.masthead %} aria-hidden="true"{% endunless %}>
+    {%- for line in mast_lines -%}
+      {%- if page.permalink == '/' and forloop.last -%}
+        {%- comment -%} Homepage only: the final letter (an E) doubles as a server rack.
+        The letter is the frame; a black unit sits in each of its two gaps, like servers slid into bays. {%- endcomment -%}
+        {%- assign n = line | size | minus: 1 -%}
+        <span>{{ line | slice: 0, n }}<span class="rack-letter">{{ line | slice: n, 1 }}<svg viewBox="0 0 613 780" aria-hidden="true" focusable="false"><g class="unit u1"><rect x="276" y="206.8" width="270" height="80" rx="6"/><circle class="led l1" cx="306" cy="246.8" r="13"/></g><g class="unit u2"><rect x="276" y="488.8" width="270" height="80" rx="6"/><circle class="led l2" cx="306" cy="528.8" r="13"/></g></svg></span></span>
+      {%- else -%}
+        <span>{{ line }}</span>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
 </header>
+<script>
+  // Safety net: the stylesheet gives every page the same masthead size; shrink it only if a line would overflow.
+  (function () {
+    var m = document.querySelector('.masthead-title');
+    if (!m) return;
+    var body = document.body;
+    function fit() {
+      body.style.removeProperty('--mast');
+      var cs = getComputedStyle(body);
+      var avail = document.documentElement.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      var size = parseFloat(getComputedStyle(m).fontSize);
+      var widest = 0;
+      m.querySelectorAll('span').forEach(function (s) { widest = Math.max(widest, s.getBoundingClientRect().width); });
+      if (!widest) return;
+      if (widest > avail) body.style.setProperty('--mast', Math.floor(size * avail / widest) + 'px');
+    }
+    fit();
+    window.addEventListener('resize', fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  })();
+</script>

@@ -1,71 +1,187 @@
-// A quiet, left-aligned reading layout shared by the site's pages.
+// Every page has the same shape: an orange band across the top holding an
+// oversized heading, then plain white below with the navigation as a ruled list
+// on the left and the content beside it. Three colours only: orange, black and
+// white. Texture is a fine, even grain in the orange band; it never sits behind
+// reading text.
+$k-orange: #ff4f1a;
+$k-ink: #0c0c0c;
+$k-white: #ffffff;
+
+// Fine, even ink grain.
+$tex-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.6 0 0 0 -1.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");
+
+html { overflow-x: clip; }
+
 body.personal-site {
-  font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
-  font-size: 18px;
+  // Archivo for reading text; Inter is kept for the heavy display type.
+  font-family: Archivo, Helvetica, Arial, sans-serif;
+  font-size: 19px;
   line-height: 1.5;
   font-weight: 400;
-  padding: 0 40px 48px;
+  color: $k-ink;
+  background: linear-gradient($k-orange var(--band), $k-white var(--band));
+  overflow-x: clip;
+  position: relative;
+  min-height: 100vh;
+  padding: 0 var(--pad) 64px;
 
-  h1, h2, h3, h4, h5, h6 {
-    font-family: inherit;
+  display: grid;
+  grid-template-columns: 200px minmax(0, 700px);
+  column-gap: 34px;
+  align-content: start;
+
+  --global-text-color: #{$k-ink};
+  --global-text-color-light: #{rgba($k-ink, 0.72)};
+  --global-theme-color: #{$k-ink};
+  --global-hover-color: #{$k-ink};
+  --global-divider-color: #{rgba($k-ink, 0.3)};
+  --global-code-bg-color: #{rgba($k-ink, 0.06)};
+  // Masthead size: one size on every page, set so the longest heading on the
+  // site (nine letters: "structure", "bookshelf") spans the width. The script
+  // in the header only steps in to shrink a heading that would still overflow.
+  --pad: 40px;
+  --mast-cap: 300px;
+  // The last term keeps the three-line homepage heading short enough that the
+  // navigation and the start of the introduction show on the first screen.
+  --mast: min(var(--mast-cap), calc((100vw - 2 * var(--pad)) / 5.56), max(96px, calc((100vh - 330px) / 2.34)));
+
+  // Height of the orange band: the name link, the heading lines, a little air.
+  --band: calc(var(--mast) * 0.78 * var(--mast-lines, 1) + 104px);
+
+  // Grain across the orange band.
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--band);
+    background-image: $tex-grain;
+    pointer-events: none;
   }
 
-  .site-header {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 24px;
-    width: 100%;
-    max-width: 740px;
-    padding: 38px 0 0;
-    font-size: 16px;
-    font-weight: 500;
+  h1, h2, h3, h4, h5, h6 {
+    font-family: Inter, Helvetica, Arial, sans-serif;
+    color: $k-ink;
+  }
 
-    .site-name {
-      white-space: nowrap;
-      color: #bb470b;
-      font-weight: 500;
+  .site-header .site-name,
+  .site-header nav a,
+  .masthead-title {
+    font-family: Inter, Helvetica, Arial, sans-serif;
+  }
+
+  .site-header { display: contents; }
+
+  .site-header .site-name {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    justify-self: start;
+    // Sit above the oversized heading, whose box overlaps this link.
+    position: relative;
+    z-index: 2;
+    margin-top: 24px;
+    color: $k-ink;
+    font-size: 14px;
+    font-weight: 900;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-bottom: 3px solid $k-ink;
+    padding-bottom: 2px;
+  }
+
+  .site-header .site-name:hover { color: $k-white; border-color: $k-white; }
+
+  // The oversized heading.
+  .masthead-title {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin: 18px 0 0 -0.04em;
+    padding-bottom: 6px;
+    font-size: var(--mast);
+    font-weight: 900;
+    line-height: 0.78;
+    letter-spacing: -0.07em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    user-select: none;
+    pointer-events: none;
+
+    > span { display: block; width: max-content; color: $k-ink; }
+    > span + span { color: $k-white; }
+  }
+
+  .site-header nav {
+    grid-column: 1;
+    grid-row: 3;
+    align-self: start;
+    margin-top: 62px;
+
+    a {
+      display: block;
+      color: $k-ink;
+      font-size: 21px;
+      font-weight: 900;
+      line-height: 1.75;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-bottom: 3px solid $k-ink;
     }
 
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-
-      a {
-        color: #e39360;
-      }
-
-      a[aria-current="page"] {
-        color: #e39360;
-      }
+    a:hover,
+    a[aria-current="page"] {
+      color: $k-orange;
+      border-color: $k-orange;
     }
   }
 
   .site-content {
-    width: 100%;
-    max-width: 680px;
-    margin: 66px 0 0;
+    grid-column: 2;
+    grid-row: 3;
+    width: auto;
+    max-width: none;
+    margin: 64px 0 0;
     padding: 0;
   }
 
   .site-content a {
+    color: $k-ink;
     font-weight: 500;
     text-decoration: none;
+    border-bottom: 2px solid $k-orange;
   }
 
-  a:hover {
-    color: var(--global-hover-color);
+  .site-content a:hover {
+    background: $k-orange;
+    color: $k-ink;
   }
 
   a:focus-visible {
-    outline: 2px solid var(--global-theme-color);
-    outline-offset: 4px;
+    outline: 3px solid $k-ink;
+    outline-offset: 3px;
   }
 
   .post-title, .poem-title {
-    font-size: 1.6rem;
-    font-weight: 500;
+    margin-top: 0;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
+
+  .post-meta, .poem-meta {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  // Long-form reading stays in the serif.
+  .post-content, .poem-body, .bookshelf-note {
+    font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+    font-size: 21px;
+    line-height: 1.6;
   }
 
   .writings-index {
@@ -74,36 +190,186 @@ body.personal-site {
     transform: none;
   }
 
+  .writings-list {
+    li {
+      border-bottom: 2px solid $k-ink;
+      padding: 0.8rem 0;
+    }
+
+    li:first-child { padding-top: 0; }
+
+    a {
+      border-bottom: 0;
+      font-size: 23px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    span {
+      color: $k-ink;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      opacity: 0.75;
+    }
+  }
+
+  .cv-document {
+    h2 {
+      border-bottom: 4px solid $k-ink;
+      font-size: 1.5rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+    }
+
+    h3 { font-weight: 600; }
+    h3 a { border-bottom: 0; }
+    // Highlighter in a tint of the orange, to stay inside the three colours.
+    mark { background: rgba($k-orange, 0.3); }
+    .cv-download { margin-top: 0; }
+  }
+
+  .bookshelf-entry h2 { font-weight: 600; }
+  .bookshelf-entry:first-child { margin-top: 0; }
+
   footer.sticky-bottom {
+    grid-column: 2;
+    grid-row: 5;
     background: transparent;
     padding: 0;
 
-    .container {
-      max-width: 680px;
-      margin-left: 0;
-      padding: 0;
-    }
+    .container { max-width: none; margin: 0; padding: 0; }
   }
 }
 
-@media (max-width: 600px) {
-  body.personal-site {
-    padding: 0 22px 32px;
-    font-size: 17px;
+// Homepage: the masthead is a three-line statement.
+body.personal-site.is-home {
+  .site-content { font-size: 22px; line-height: 1.45; }
+}
 
-    .site-header {
+// Motion, kept minimal so page changes feel immediate:
+// 1. moving between pages is one very short cross-fade, identical for every link;
+// 2. content is never hidden or delayed on arrival;
+// 3. the homepage heading builds itself once, on the first page of a visit only;
+// 4. links and navigation respond to the pointer almost instantly.
+@view-transition { navigation: auto; }
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.11s;
+  animation-timing-function: ease-out;
+}
+
+body.personal-site a {
+  transition: color 0.1s ease-out, background-color 0.1s ease-out, border-color 0.1s ease-out;
+}
+
+html.first-visit body.personal-site.is-home {
+  .masthead-title > span {
+    animation: mast-rise 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .masthead-title > span:nth-child(2) { animation-delay: 0.07s; }
+  .masthead-title > span:nth-child(3) { animation-delay: 0.14s; }
+}
+
+@keyframes mast-rise {
+  from { transform: translateY(0.3em); clip-path: inset(0 0 100% 0); }
+  to { transform: none; clip-path: inset(-0.1em -0.2em -0.1em -0.2em); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+
+  html.first-visit body.personal-site.is-home .masthead-title > span { animation: none; }
+  body.personal-site a { transition: none; }
+}
+
+// The last letter of the homepage heading doubles as a server rack. Nothing is
+// drawn on the letter itself: the E is the frame, and one black unit sits in
+// each of the two gaps between its arms, like servers slid into bays. Each unit
+// has a single status light. Positions are in em units measured from Inter 900.
+body.personal-site .masthead-title .rack-letter {
+  position: relative;
+  display: inline-block;
+  width: auto;
+  color: inherit;
+
+  svg {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 0.613em;
+    height: 0.78em;
+    overflow: visible;
+  }
+
+  .unit rect { fill: $k-ink; }
+  .led { fill: $k-white; }
+
+  // One light blinks slowly, like disk activity; the other stays on.
+  .l1 { animation: led-blink 2.6s steps(1, end) 1.2s infinite; }
+}
+
+// On the first page of a visit the units slide into their bays.
+html.first-visit body.personal-site .masthead-title .rack-letter .unit {
+  animation: unit-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) 0.5s both;
+}
+html.first-visit body.personal-site .masthead-title .rack-letter .u2 { animation-delay: 0.6s; }
+
+@keyframes unit-in {
+  from { opacity: 0; transform: translateX(160px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes led-blink {
+  0%, 100% { opacity: 1; }
+  60% { opacity: 0.2; }
+  72% { opacity: 1; }
+  84% { opacity: 0.2; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.personal-site .masthead-title .rack-letter .led,
+  html.first-visit body.personal-site .masthead-title .rack-letter .unit { animation: none; }
+}
+
+@media (max-width: 720px) {
+  body.personal-site {
+    font-size: 17.5px;
+    grid-template-columns: minmax(0, 1fr);
+    --pad: 22px;
+    padding-bottom: 40px;
+
+    .site-header .site-name { margin-top: 20px; }
+
+    .site-header nav {
+      grid-column: 1;
+      grid-row: 3;
+      display: flex;
       flex-wrap: wrap;
-      gap: 18px;
-      padding-top: 26px;
+      gap: 8px 22px;
+      margin-top: 60px;
+
+      a { font-size: 15px; line-height: 1.5; padding-bottom: 2px; }
     }
 
     .site-content {
-      margin-top: 44px;
+      grid-column: 1;
+      grid-row: 4;
+      margin-top: 30px;
     }
-  }
-}
 
-// Consistent links throughout the site; the name retains its own emphasis.
+    footer.sticky-bottom { grid-column: 1; }
+  }
+
+  body.personal-site.is-home .site-content { font-size: 19px; }
+  body.personal-site .post-content,
+  body.personal-site .poem-body,
+  body.personal-site .bookshelf-note { font-size: 19px; }
+  body.personal-site .writings-list a { font-size: 20px; }
+}
 
 .bookshelf-entry {
   margin: 1.5rem 0 2rem;
@@ -112,17 +378,6 @@ body.personal-site {
   .bookshelf-author { display: inline-block; color: var(--global-text-color-light); font-size: 13px; font-weight: 400; }
   .bookshelf-note p:first-child { margin-top: 0; }
   .bookshelf-note p:last-child { margin-bottom: 0; }
-}
-
-body.personal-site a:not(.site-name) {
-  color: #e39360;
-  font-weight: 400;
-  text-decoration: none;
-}
-
-body.personal-site .site-header .site-name {
-  color: #bb470b;
-  font-weight: 500;
 }
 
 .animation-preview-picker {
