@@ -43,10 +43,13 @@ body.personal-site {
   --mast-cap: 300px;
   // The last term keeps the three-line homepage heading short enough that the
   // navigation and the start of the introduction show on the first screen.
-  --mast: min(var(--mast-cap), calc((100vw - 2 * var(--pad)) / 5.56), max(96px, calc((100vh - 330px) / 2.34)));
+  // Written without calc() and without "+": the production CSS minifier
+  // corrupts var() inside calc() and strips the spaces around a plus sign.
+  --mast: min(var(--mast-cap), (100vw - 2 * var(--pad)) / 5.56, max(96px, (100vh - 330px) / 2.34));
 
   // Height of the orange band: the name link, the heading lines, a little air.
-  --band: calc(var(--mast) * 0.78 * var(--mast-lines, 1) + 104px);
+  // 104px plus 0.78 of the heading size per line, as a subtraction (see above).
+  --band: min(9999px, 104px - var(--mast) * -0.78 * var(--mast-lines, 1));
 
   // Grain across the orange band.
   &::before {
