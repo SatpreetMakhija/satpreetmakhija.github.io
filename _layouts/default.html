@@ -52,6 +52,8 @@
     {% unless page.permalink == "/" %}{% include footer.html %}{% endunless %}
 
     <!-- JavaScripts -->
+    {% comment %} Plain pages load no scripts beyond analytics; `rich_page` is set in head.html. {% endcomment %}
+    {% if rich_page %}
     {% include scripts/jquery.html %}
     {% include scripts/bootstrap.html %}
     {% include scripts/masonry.html %}
@@ -59,6 +61,7 @@
     {% include scripts/misc.html %}
     {% include scripts/badges.html %}
     {% include scripts/mathjax.html %}
+    {% endif %}
     {% include scripts/analytics.html %}
     {% include scripts/progressBar.html %}
     {% include scripts/wechatModal.html %}
