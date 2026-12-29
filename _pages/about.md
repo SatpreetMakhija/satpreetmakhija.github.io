@@ -17,15 +17,41 @@ selected_papers: false # hides research on the homepage
 social: false # hides social icons at the bottom of the page
 ---
 
-Hey, I'm Satpreet. I'm a programmer who builds infrastructure and backend systems, and these days I build them for AI safety at [Truth Audit Labs](https://truthauditlabs.ai/), where we red team and benchmark AI agents.
+Hey, I'm Satpreet. I'm a programmer who builds infrastructure and backend systems. I learned my engineering chops at [Google Cloud](https://cloud.google.com/distributed-cloud-air-gapped) building portable data centers (around 40kg each, light enough for two people to carry). Then I took a detour into research and studied causality from a programming language perspective using formal methods at the [Vachani School of Advanced Computing](https://www.ashoka.edu.in/vachani-school-of-advanced-computing/).
 
-I learned my engineering chops at [Google Cloud](https://cloud.google.com/distributed-cloud-air-gapped) building portable data centers. It turns out air-gapped software is really complicated, so naturally I did it again at [Firebolt](https://www.firebolt.io/). Then I took a detour into research and studied causality from a programming language perspective using formal methods at the [Vachani School of Advanced Computing](https://www.ashoka.edu.in/vachani-school-of-advanced-computing/). I have a bachelor's degree in computer science from [Ashoka University](https://www.ashoka.edu.in/), where a liberal arts education shaped my approach to problem solving.
+I believe in computational kindness: explaining ideas in their simplest form. I love writing explainers. You might enjoy my essay, [What does a language for a Turing machine represent?]({{ '/blog/2026/what-does-a-language-for-a-turing-machine-represent/' | relative_url }}).
 
-I believe in computational kindness: explaining ideas in their simplest form. You might enjoy my essay, [What does a language for a Turing machine represent?]({{ '/blog/2026/what-does-a-language-for-a-turing-machine-represent/' | relative_url }}).
+<div class="hiring-sign" data-hiring-sign>
+  <span class="hiring-sign__string" aria-hidden="true"></span>
+  <button type="button" class="hiring-sign__board" aria-expanded="false" aria-controls="hiring-sign-panel">Hire me</button>
+  <span class="hiring-sign__tooltip" id="hiring-sign-panel" role="region" aria-label="Looking for roles">I'm looking for new opportunities in infrastructure and systems. Say <a href="{{ '/contact/' | relative_url }}" class="hiring-sign__link">hi</a> if you're hiring.</span>
+</div>
 
-Outside work, I enjoy playing tennis, meditating, and [reading books]({{ '/bookshelf/' | relative_url }}).
+<script>
+(() => {
+  const sign = document.querySelector('[data-hiring-sign]');
+  if (!sign) return;
+  const button = sign.querySelector('.hiring-sign__board');
 
-Say hi if we're into the same things!
+  const setOpen = (open) => {
+    sign.classList.toggle('is-open', open);
+    button.setAttribute('aria-expanded', String(open));
+  };
+
+  button.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setOpen(!sign.classList.contains('is-open'));
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!sign.contains(e.target)) setOpen(false);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setOpen(false);
+  });
+})();
+</script>
 
 
 

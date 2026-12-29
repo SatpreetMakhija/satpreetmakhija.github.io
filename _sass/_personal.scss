@@ -237,6 +237,115 @@ body.personal-site {
   .bookshelf-entry h2 { font-weight: 600; }
   .bookshelf-entry:first-child { margin-top: 0; }
 
+  // Hanging sign that swings gently. Pinned to the top-right of the orange band
+  // so it reads like a shop sign above a doorway. Homepage only (the markup
+  // lives in about.md).
+  .hiring-sign {
+    position: fixed;
+    top: 0;
+    right: 48px;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform-origin: top center;
+    animation: hiring-swing 3.8s ease-in-out infinite;
+
+    // Pause swing while interacting so the tooltip is easy to read.
+    &.is-open { animation-play-state: paused; }
+
+    // Open via click/tap (universal) OR hover on devices that support it.
+    &.is-open .hiring-sign__tooltip {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover { animation-play-state: paused; }
+      &:hover .hiring-sign__tooltip {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+      }
+    }
+
+    &__string {
+      width: 2px;
+      height: 42px;
+      background: $k-ink;
+    }
+
+    &__board {
+      // Reset button chrome so the board keeps its shop-sign look.
+      border: 0;
+      margin: 0;
+      font-family: Inter, Helvetica, Arial, sans-serif;
+      background: $k-ink;
+      color: $k-white;
+      padding: 7px 14px 8px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      box-shadow: 0 2px 0 rgba($k-ink, 0.25);
+      cursor: pointer;
+
+      &:focus-visible {
+        outline: 2px solid $k-orange;
+        outline-offset: 2px;
+      }
+    }
+
+    &__tooltip {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      background: $k-white;
+      color: $k-ink;
+      border: 1.5px solid $k-ink;
+      padding: 10px 12px;
+      font-family: Inter, Helvetica, Arial, sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.4;
+      width: 260px;
+      text-align: left;
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      pointer-events: none;
+
+      // Invisible bridge over the 10px gap so hover doesn't flicker when the
+      // mouse moves from the sign down to the tooltip (e.g. to click the link).
+      &::before {
+        content: "";
+        position: absolute;
+        top: -12px;
+        left: 0;
+        right: 0;
+        height: 12px;
+      }
+    }
+
+    &__link {
+      color: $k-ink;
+      font-weight: 700;
+      border-bottom: 2px solid $k-orange;
+      &:hover { color: $k-orange; }
+    }
+  }
+
+  @keyframes hiring-swing {
+    0%, 100% { transform: rotate(-5deg); }
+    50%      { transform: rotate(5deg); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hiring-sign { animation: none; transform: rotate(-2deg); }
+  }
+
   footer.sticky-bottom {
     grid-column: 2;
     grid-row: 5;
@@ -309,7 +418,15 @@ body.personal-site .masthead-title .rack-letter {
   }
 
   .unit rect { fill: $k-ink; }
-  .led { fill: $k-white; }
+  .led {
+    fill: #1aa64a;
+    // Layered halo: a tight bright core, a mid-range glow, and a soft outer bloom
+    // so the light reads as emitting rather than painted on.
+    filter:
+      drop-shadow(0 0 3px rgba(26, 166, 74, 1))
+      drop-shadow(0 0 8px rgba(26, 166, 74, 0.7))
+      drop-shadow(0 0 18px rgba(26, 166, 74, 0.35));
+  }
 
   // One light blinks slowly, like disk activity; the other stays on.
   .l1 { animation: led-blink 2.6s steps(1, end) 1.2s infinite; }
