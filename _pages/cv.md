@@ -10,9 +10,6 @@ nav_order: 3
 
 <div class="cv-document" markdown="1">
 
-[Download PDF]({{ '/assets/pdf/satpreet_makhija_cv.pdf' | relative_url }})
-{: .cv-download }
-
 ## Summary
 
 Software engineer who <mark>built core infrastructure for Google's air-gapped cloud</mark> and Firebolt. Having done research in program synthesis and formal verification, works closely with researchers to turn new ideas into production systems.
