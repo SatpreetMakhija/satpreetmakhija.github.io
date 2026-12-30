@@ -19,10 +19,14 @@
     display: flex;
     flex-wrap: wrap;
     font-size: 1.15rem;
-    gap: 0.25rem 1rem;
-    justify-content: space-between;
+    gap: 0.25rem 0.5rem;
+    justify-content: flex-start;
     line-height: 1.45;
     margin: 1.5rem 0 0.2rem;
+  }
+
+  h3 .cv-date {
+    margin-left: auto;
   }
 
   .cv-date {
@@ -35,6 +39,20 @@
   .cv-organization {
     color: var(--global-text-color-light);
     margin-bottom: 0.6rem;
+  }
+
+  .cv-subrole {
+    align-items: baseline;
+    color: var(--global-text-color-light);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.15rem 0.5rem;
+    justify-content: flex-start;
+    margin: 0.9rem 0 0.35rem;
+  }
+
+  .cv-subrole .cv-date {
+    margin-left: auto;
   }
 
   ul {
