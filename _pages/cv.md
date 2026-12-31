@@ -66,6 +66,8 @@ Software Engineer · Self-hosted Platform
 
 ## Research & Writing
 
+Maximum Synthesis of Conjunctive Queries by Example-Guided Branch and Bound, Satpreet Makhija. Oct 2026.
+
 Graph Surgery and the Do-Operator: A Precise Correspondence for Acyclic Structural Causal Models. Satpreet Makhija, Aug 2026. [arXiv](https://arxiv.org/abs/2608.17634) · [Lean formalization](https://github.com/SatpreetMakhija/graph-surgery-do-operator/tree/main/mechanization)
 
 How to avoid prompt injection attacks by following prompt engineering best practices. Google Cloud Community, 2023.
